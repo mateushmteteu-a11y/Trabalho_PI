@@ -1,0 +1,28 @@
+create database Sistema_de_trocas;
+
+create table Usuario (
+	id_Usuario int auto_increment primary key,
+    nome varchar(1000) not null,
+    email varchar(1000) not null,
+    telefone int not null
+    );
+create table Categoria (
+	id_Categoria int auto_increment primary key,
+    nome varchar(1000) not null
+    );
+create table Item (
+	id_Produto int auto_increment primary key,
+    titulo Varchar(1000) not null,
+    estado_conservacao Varchar(1000) not null,
+    foreign key (id_Usuario) references Usuario(id_Usuario),
+    foreign key (id_Categoria) references Categoria(id_Categoria)
+    );
+create table transacao(
+	id_transacao int auto_increment primary key,
+    tipo varchar(1000) not null,
+    status varchar(1000) not null,
+    data_solicitacao date not null,
+    data_conclusao date not null,
+    foreign key (id_Produto) references Item(id_Produto),
+    foreign key (id_Usuario) references Usuario(id_Usuario)
+    );
