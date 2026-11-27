@@ -31,16 +31,17 @@ namespace SistemaSustentabilidade.Models
             set { tipo = value; }
         }
 
-        public Produto(string nome, string categoria, string tipo)
+        public Produto(int id, string nome, string categoria, string tipo)
         {
-            Nome = nome;
-            Categoria = categoria;
-            Tipo = tipo;
+            this.id = id;
+            this.nome = nome;
+            this.categoria = categoria;
+            this.tipo = tipo;
         }
 
         public override string ToString()
         {
-            return $"ID: {Id} | Produto: {Nome} | Categoria: {Categoria}";
+            return $"ID: {id} | Nome: {nome} | Categoria: {categoria} | Tipo: {tipo}";
         }
     }
 }

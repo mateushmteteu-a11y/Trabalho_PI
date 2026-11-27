@@ -31,16 +31,17 @@ namespace SistemaSustentabilidade.Models
             set { telefone = value; }
         }
 
-        public Usuario(string nome, string email, string telefone)
+        public Usuario(int id, string nome, string email, string telefone)
         {
-            Nome = nome;
-            Email = email;
-            Telefone = telefone;
+            this.id = id;
+            this.nome = nome;
+            this.email = email;
+            this.telefone = telefone;
         }
 
         public override string ToString()
         {
-            return $"ID: {Id} | Nome: {Nome} | Email: {Email}";
+            return $"ID: {id} | Nome: {nome} | Email: {email} | Telefone: {telefone}";
         }
     }
 }
